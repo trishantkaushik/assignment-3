@@ -1,0 +1,4 @@
+The code you shared contains four separate tasks, each demonstrating different JavaScript functionalities. The first task finds the second largest number in an array by iterating through elements and updating the largest and second largest values. The second task merges two arrays and returns only the unique elements by checking duplicates before adding them to a new array. The third task analyzes student scores, calculates their average, and identifies the top student with the highest average score. Finally, the fourth task implements a one-hour countdown timer with start, pause, and reset functionality, updating the display in minutes and seconds while showing a message when time runs out. Together, these tasks showcase practical applications of loops, conditionals, arrays, and DOM manipulation in JavaScript.
+
+
+
