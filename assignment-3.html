@@ -1,32 +1,151 @@
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Task 1</title>
+    <meta charset="UTF-8">
+
+    <!-- Makes site responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Second Largest Finder</title>
+
+    <style>
+        /* ===== BODY STYLING ===== */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        /* ===== INPUT FIELD ===== */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        /* ===== RESULT TEXT ===== */
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* ===== RESPONSIVENESS ===== */
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            input, button {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<h2>Find Second Largest Number</h2>
-<p id="result"></p>
+
+<div class="container">
+    <h2>Find Second Largest Number</h2>
+
+    <!-- User input (comma separated numbers) -->
+    <input type="text" id="numbers" placeholder="Enter numbers e.g. 10,20,30,40">
+
+    <!-- Button to trigger function -->
+    <button onclick="findSecondLargest()">Find</button>
+
+    <!-- Result display -->
+    <p id="result"></p>
+</div>
+
 <script>
-let arr = [23, 45, 67, 89, 12, 90, 44];
 
-let largest = -Infinity;
-let secondLargest = -Infinity;
+    // ===== FUNCTION TO FIND SECOND LARGEST =====
+    function findSecondLargest() {
 
-for (let i = 0; i < arr.length; i++) {
+        // Get input value
+        let input = document.getElementById("numbers").value;
 
-    if (arr[i] > largest) {
-        secondLargest = largest;
-        largest = arr[i];
+        // Convert string to array of numbers
+        let arr = input.split(",").map(Number);
+
+        // Validation: Check if valid numbers entered
+        if (arr.length < 2 || arr.includes(NaN)) {
+            document.getElementById("result").innerHTML = "❌ Please enter valid numbers!";
+            return;
+        }
+
+        // Initialize variables
+        let largest = -Infinity;
+        let secondLargest = -Infinity;
+
+        // Loop through array
+        for (let i = 0; i < arr.length; i++) {
+
+            // If current number is greater than largest
+            if (arr[i] > largest) {
+                secondLargest = largest; // update second largest
+                largest = arr[i]; // update largest
+            }
+
+            // If current number is between largest and second largest
+            else if (arr[i] > secondLargest && arr[i] !== largest) {
+                secondLargest = arr[i];
+            }
+        }
+
+        // Display result
+        if (secondLargest === -Infinity) {
+            document.getElementById("result").innerHTML = "⚠️ No second largest number found!";
+        } else {
+            document.getElementById("result").innerHTML =
+                "Second Largest Number is: " + secondLargest;
+        }
     }
-
-    else if (arr[i] > secondLargest && arr[i] != largest) {
-        secondLargest = arr[i];
-    }
-
-}
-document.getElementById("result").innerHTML =
-"Second Largest Number is: " + secondLargest;
 
 </script>
+
 </body>
 </html>
