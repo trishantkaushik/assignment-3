@@ -1,36 +1,157 @@
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Task 2</title>
+    <meta charset="UTF-8">
+
+    <!-- Makes site responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unique Elements Finder</title>
+
+    <style>
+        /* ===== BODY STYLING ===== */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        /* ===== INPUT FIELDS ===== */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff6f61;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e85a4f;
+        }
+
+        /* ===== OUTPUT TEXT ===== */
+        #output {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* ===== RESPONSIVENESS ===== */
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            input, button {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-<h2>Return Unique Elements</h2>
-<p id="output"></p>
+
+<div class="container">
+    <h2>Return Unique Elements</h2>
+
+    <!-- Input for first array -->
+    <input type="text" id="array1" placeholder="Enter Array 1 (e.g. 1,2,3)">
+
+    <!-- Input for second array -->
+    <input type="text" id="array2" placeholder="Enter Array 2 (e.g. 3,4,5)">
+
+    <!-- Button to calculate -->
+    <button onclick="getUnique()">Find Unique</button>
+
+    <!-- Output result -->
+    <p id="output"></p>
+</div>
 
 <script>
 
-function uniqueElements(arr1, arr2) {
+    // ===== FUNCTION TO FIND UNIQUE ELEMENTS =====
+    function uniqueElements(arr1, arr2) {
 
-let combined = arr1.concat(arr2);
-let unique = [];
+        // Combine both arrays
+        let combined = arr1.concat(arr2);
 
-for (let i = 0; i < combined.length; i++) {
+        // Store unique values
+        let unique = [];
 
-    if (!unique.includes(combined[i])) {
-        unique.push(combined[i]);
+        // Loop through combined array
+        for (let i = 0; i < combined.length; i++) {
+
+            // If element is not already in unique array
+            if (!unique.includes(combined[i])) {
+                unique.push(combined[i]);
+            }
+        }
+
+        return unique;
     }
 
-}
+    // ===== FUNCTION TO HANDLE INPUT + OUTPUT =====
+    function getUnique() {
 
-return unique;
+        // Get user input
+        let input1 = document.getElementById("array1").value;
+        let input2 = document.getElementById("array2").value;
 
-}
-let array1 = [12,13,14,15];
-let array2 = [13,14,16,17];
-let result = uniqueElements(array1, array2);
-document.getElementById("output").innerHTML =
-"Unique Elements: " + result;
+        // Convert string input to number arrays
+        let arr1 = input1.split(",").map(Number);
+        let arr2 = input2.split(",").map(Number);
+
+        // Validation check
+        if (arr1.includes(NaN) || arr2.includes(NaN) || input1 === "" || input2 === "") {
+            document.getElementById("output").innerHTML = " Please enter valid numbers!";
+            return;
+        }
+
+        // Get result
+        let result = uniqueElements(arr1, arr2);
+
+        // Display result
+        document.getElementById("output").innerHTML =
+            "Unique Elements: " + result;
+    }
+
 </script>
+
 </body>
 </html>
