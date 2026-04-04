@@ -1,38 +1,175 @@
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Task 3</title>
+    <meta charset="UTF-8">
+
+    <!-- Responsive meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Score Analysis</title>
+
+    <style>
+        /* ===== BODY ===== */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        /* ===== INPUTS ===== */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #007BFF;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* ===== OUTPUT ===== */
+        #student {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            input, button {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<h2>Student Score Analysis</h2>
-<p id="student"></p>
+<div class="container">
+    <h2>Student Score Analysis</h2>
+
+    <!-- Input fields -->
+    <input type="text" id="name" placeholder="Enter student name">
+    <input type="number" id="age" placeholder="Enter age">
+    <input type="text" id="scores" placeholder="Enter scores (e.g. 80,90,70)">
+
+    <!-- Buttons -->
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="findTopStudent()">Find Top Student</button>
+
+    <!-- Output -->
+    <p id="student"></p>
+</div>
+
 <script>
-let students = [
- { name: 'trishant', age: 19, scores: [78,85,92] },
- { name: 'vinu', age: 20, scores: [88,90,76] },
- { name: 'binu', age: 21, scores: [95,80,85] }
-];
 
-let topStudent = "";
-let highestAverage = 0;
-for (let i = 0; i < students.length; i++) {
-let scores = students[i].scores;
-let sum = 0;
-for (let j = 0; j < scores.length; j++) {
-    sum += scores[j];
-}
-let average = sum / scores.length;
+    // ===== ARRAY TO STORE STUDENTS =====
+    let students = [];
 
-if (average > highestAverage) {
-    highestAverage = average;
-    topStudent = students[i].name;
-}
+    // ===== FUNCTION TO ADD STUDENT =====
+    function addStudent() {
 
-}
-document.getElementById("student").innerHTML =
-"Top Student: " + topStudent + " with average score of " + highestAverage;
+        let name = document.getElementById("name").value;
+        let age = document.getElementById("age").value;
+        let scoresInput = document.getElementById("scores").value;
+
+        // Convert scores to array
+        let scores = scoresInput.split(",").map(Number);
+
+        // Validation
+        if (name === "" || age === "" || scores.includes(NaN)) {
+            document.getElementById("student").innerHTML = "❌ Please enter valid data!";
+            return;
+        }
+
+        // Add student object
+        students.push({
+            name: name,
+            age: Number(age),
+            scores: scores
+        });
+
+        document.getElementById("student").innerHTML = " Student Added!";
+        
+        // Clear inputs
+        document.getElementById("name").value = "";
+        document.getElementById("age").value = "";
+        document.getElementById("scores").value = "";
+    }
+
+    // ===== FUNCTION TO FIND TOP STUDENT =====
+    function findTopStudent() {
+
+        if (students.length === 0) {
+            document.getElementById("student").innerHTML = "No students added!";
+            return;
+        }
+
+        let topStudent = "";
+        let highestAverage = 0;
+
+        // Loop through students
+        for (let i = 0; i < students.length; i++) {
+
+            let scores = students[i].scores;
+            let sum = 0;
+
+            // Calculate sum of scores
+            for (let j = 0; j < scores.length; j++) {
+                sum += scores[j];
+            }
+
+            // Calculate average
+            let average = sum / scores.length;
+
+            // Check highest average
+            if (average > highestAverage) {
+                highestAverage = average;
+                topStudent = students[i].name;
+            }
+        }
+
+        // Display result
+        document.getElementById("student").innerHTML =
+            " Top Student: " + topStudent +
+            "<br>Average Score: " + highestAverage.toFixed(2);
+    }
+
 </script>
+
 </body>
 </html>
